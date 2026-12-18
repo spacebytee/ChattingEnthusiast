@@ -189,12 +189,12 @@ public abstract class ChatComponentMixin implements IChatComponentExt {
 	}
 	//endregion final GuiGraphicsExtractor graphics, final Font font, final int ticks, final int mouseX, final int mouseY, final DisplayMode displayMode, final boolean changeCursorOnInsertions
 	@Inject(
-			method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+			method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
 			at = @At("HEAD")
 	)
-	private void captureGraphics(final GuiGraphicsExtractor graphics, final Font font, final int ticks, final int mouseX, final int mouseY, final ChatComponent.DisplayMode displayMode, final boolean changeCursorOnInsertions, CallbackInfo ci) {
+	private void captureGraphics(final GuiGraphicsExtractor graphics, final Font font, final int ticks, final ChatComponent.DisplayMode displayMode, final boolean changeCursorOnInsertions, CallbackInfo ci) {
 		GuiManager.INSTANCE.updateGuiGraphics(graphics);
-		ChattingEnthusiast.chatting().updateMouse(mouseX,mouseY);
+		ChattingEnthusiast.chatting().updateMouse(graphics.mouseX(), graphics.mouseY());
 	}
 	@Inject(method="captureClickableText", at=@At("HEAD"))
 	public void mixin$captureClickableText(ActiveTextCollector activeTextCollector, int i, int j, ChatComponent.DisplayMode displayMode, CallbackInfo ci) {

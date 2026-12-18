@@ -41,7 +41,7 @@ public class GuiGraphicsMixin {
                     value = "HEAD"
             )
     )
-    public void mixin$renderDeferredElements(final int mX, final int mY, final float f, CallbackInfo ci) {
+    public void mixin$renderDeferredElements(CallbackInfo ci) {
         if (!ChattingSettingsManager.INSTANCE.getSettingToggledById("tooltipcommands")) return;
 
         Style style = hoveredTextStyle;

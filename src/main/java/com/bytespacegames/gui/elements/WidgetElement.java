@@ -21,7 +21,7 @@ public class WidgetElement extends AbstractGuiElement {
     public void render(GuiManager gui) {
         widget.setX(x);
         widget.setY(y);
-        widget.extractRenderState(gui.getGuiGraphics(), GuiManager.getMouseX(),GuiManager.getMouseY(), 0);
+        widget.extractRenderState(gui.getGuiGraphics());
     }
 
     @Override

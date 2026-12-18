@@ -20,7 +20,7 @@ public class ChatScreenMixin {
             method = "extractRenderState",
             at = @At("HEAD")
     )
-    public void render(GuiGraphicsExtractor graphicsExtractor, int i, int j, float f, CallbackInfo ci) {
+    public void render(GuiGraphicsExtractor graphicsExtractor, CallbackInfo ci) {
         GuiManager.INSTANCE.updateGuiGraphics(graphicsExtractor);
         ChattingEnthusiast.chatting().render(GuiManager.INSTANCE);
     }

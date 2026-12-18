@@ -73,13 +73,13 @@ public class ConfigGui extends Screen {
         selectedCategory = c;
         scrollBox.setScrollOffset(Math.min(scrollBox.getContentsBound() - scrollBox.getHeight(), settings.getEffectiveY(settings.getElements().indexOf(categoryLabels.get(c)))));
     }
-    public void extractRenderState(@NotNull GuiGraphicsExtractor g, int i, int j, float f) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor g) {
         GuiManager.INSTANCE.updateGuiGraphics(g);
         int centerY = this.height / 2;
         int centerX = this.width / 2;
         container.setX(centerX - container.getWidth()/2);
         container.setY(centerY - container.getHeight()/2);
-        super.extractRenderState(g, i, j, f);
+        super.extractRenderState(g);
         container.render(GuiManager.INSTANCE);
         GuiManager.INSTANCE.flushDelayedRenders();
     }
